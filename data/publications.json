@@ -1,8 +1,23 @@
 {
-  "generated": "2026-11-29T17:54:58+00:00",
+  "generated": "2026-11-30T22:39:42+00:00",
   "orcid": "0000-0001-6966-5316",
-  "count": 17,
+  "count": 18,
   "publications": [
+    {
+      "title": "The LSST Science Pipelines Software: Optical Survey Pipeline Reduction and Analysis Environment",
+      "year": 2026,
+      "venue": "The Astrophysical Journal Supplement Series",
+      "type": "journal article",
+      "doi": "10.3847/1538-4365/aeb5ed",
+      "arxiv": null,
+      "bibcode": null,
+      "url": "https://doi.org/10.3847/1538-4365/aeb5ed",
+      "authors": [],
+      "citations": null,
+      "volume": null,
+      "pages": null,
+      "source": "orcid"
+    },
     {
       "title": "Advancing Weak Lensing Precision in LSST: Brighter-Fatter Effect Correction in the LSST Science Pipelines",
       "year": 2026,
