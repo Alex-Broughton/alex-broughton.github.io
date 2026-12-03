@@ -1,0 +1,15 @@
+name = "visit-notify"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+# At most 1 notification per visitor IP per minute.
+[[ratelimits]]
+name = "PER_IP"
+namespace_id = "1001"
+simple = { limit = 1, period = 60 }
+
+# At most 10 notifications per minute overall, so a spammer can't flood your phone.
+[[ratelimits]]
+name = "GLOBAL"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }

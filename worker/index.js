@@ -1,0 +1,30 @@
+// Relays homepage visit pings to ntfy. The topic lives in the NTFY_TOPIC secret.
+const SITE = 'https://alex-broughton.github.io';
+const BOTS = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|embedly|python|curl|wget/i;
+const CORS = { 'Access-Control-Allow-Origin': SITE };
+
+export default {
+  async fetch(request, env) {
+    if (request.method !== 'POST' || request.headers.get('Origin') !== SITE) {
+      return new Response(null, { status: 403 });
+    }
+    const ua = request.headers.get('User-Agent') || '';
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    if (BOTS.test(ua)) return new Response(null, { status: 204, headers: CORS });
+
+    const perIp = await env.PER_IP.limit({ key: ip });
+    const global = await env.GLOBAL.limit({ key: 'all' });
+    if (!perIp.success || !global.success) {
+      return new Response(null, { status: 429, headers: CORS });
+    }
+
+    const referrer = (await request.text()).slice(0, 200) || 'direct';
+    const country = (request.cf && request.cf.country) || '?';
+    await fetch('https://ntfy.sh/' + env.NTFY_TOPIC, {
+      method: 'POST',
+      headers: { Title: 'Website visit', Tags: 'eyes' },
+      body: 'From: ' + referrer + ' (' + country + ')\n' + ua,
+    });
+    return new Response(null, { status: 204, headers: CORS });
+  },
+};

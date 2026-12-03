@@ -153,9 +153,9 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   if (location.hostname !== 'alex-broughton.github.io') return;
   var ua = navigator.userAgent;
   if (navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|embedly|python|curl|wget/i.test(ua)) return;
-  fetch('https://ntfy.sh/visits-642cb4fa94ff6820fccb3ab5?title=Website%20visit&tags=eyes', {
+  fetch('WORKER_URL', {
     method: 'POST',
-    body: 'Referrer: ' + (document.referrer || 'direct') + '\n' + ua,
+    body: document.referrer,
     keepalive: true
   }).catch(function () {});
 })();
