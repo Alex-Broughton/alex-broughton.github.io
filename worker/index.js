@@ -22,9 +22,11 @@ export default {
     const cf = request.cf || {};
     const place = [cf.city, cf.region, cf.country].filter(Boolean).join(', ') || 'Unknown location';
     const lines = [place, cf.asOrganization, 'Referrer: ' + referrer, ua];
+    const headers = { Title: 'Website visit', Tags: 'eyes' };
+    if (env.NTFY_TOKEN) headers.Authorization = 'Bearer ' + env.NTFY_TOKEN;
     const res = await fetch('https://ntfy.sh/' + env.NTFY_TOPIC, {
       method: 'POST',
-      headers: { Title: 'Website visit', Tags: 'eyes' },
+      headers,
       body: lines.filter(Boolean).join('\n'),
     });
     if (!res.ok) console.log('ntfy error', res.status, await res.text());
