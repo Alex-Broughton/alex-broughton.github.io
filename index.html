@@ -140,5 +140,25 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   });
 });
 </script>
+<script>
+// Push a ntfy notification on homepage visits from real browsers.
+// Visit /?me=1 once per device to stop notifications for yourself (/?me=0 to undo).
+(function () {
+  var params = new URLSearchParams(location.search);
+  try {
+    if (params.get('me') === '1') localStorage.setItem('skip-visit-notify', '1');
+    if (params.get('me') === '0') localStorage.removeItem('skip-visit-notify');
+    if (localStorage.getItem('skip-visit-notify')) return;
+  } catch (e) {}
+  if (location.hostname !== 'alex-broughton.github.io') return;
+  var ua = navigator.userAgent;
+  if (navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|embedly|python|curl|wget/i.test(ua)) return;
+  fetch('https://ntfy.sh/visits-642cb4fa94ff6820fccb3ab5?title=Website%20visit&tags=eyes', {
+    method: 'POST',
+    body: 'Referrer: ' + (document.referrer || 'direct') + '\n' + ua,
+    keepalive: true
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
