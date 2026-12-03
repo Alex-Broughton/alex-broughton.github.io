@@ -153,7 +153,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   if (location.hostname !== 'alex-broughton.github.io') return;
   var ua = navigator.userAgent;
   if (navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|embedly|python|curl|wget/i.test(ua)) return;
-  fetch('WORKER_URL', {
+  fetch('https://visit-notify.abroughton.workers.dev', {
     method: 'POST',
     body: document.referrer,
     keepalive: true

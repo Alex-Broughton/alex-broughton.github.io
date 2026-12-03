@@ -20,11 +20,12 @@ export default {
 
     const referrer = (await request.text()).slice(0, 200) || 'direct';
     const country = (request.cf && request.cf.country) || '?';
-    await fetch('https://ntfy.sh/' + env.NTFY_TOPIC, {
+    const res = await fetch('https://ntfy.sh/' + env.NTFY_TOPIC, {
       method: 'POST',
       headers: { Title: 'Website visit', Tags: 'eyes' },
       body: 'From: ' + referrer + ' (' + country + ')\n' + ua,
     });
+    if (!res.ok) console.log('ntfy error', res.status, await res.text());
     return new Response(null, { status: 204, headers: CORS });
   },
 };
