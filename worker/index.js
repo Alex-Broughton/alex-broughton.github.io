@@ -19,11 +19,13 @@ export default {
     }
 
     const referrer = (await request.text()).slice(0, 200) || 'direct';
-    const country = (request.cf && request.cf.country) || '?';
+    const cf = request.cf || {};
+    const place = [cf.city, cf.region, cf.country].filter(Boolean).join(', ') || 'Unknown location';
+    const lines = [place, cf.asOrganization, 'Referrer: ' + referrer, ua];
     const res = await fetch('https://ntfy.sh/' + env.NTFY_TOPIC, {
       method: 'POST',
       headers: { Title: 'Website visit', Tags: 'eyes' },
-      body: 'From: ' + referrer + ' (' + country + ')\n' + ua,
+      body: lines.filter(Boolean).join('\n'),
     });
     if (!res.ok) console.log('ntfy error', res.status, await res.text());
     return new Response(null, { status: 204, headers: CORS });
